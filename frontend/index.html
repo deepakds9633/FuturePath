@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FuturePath AI — Decision Intelligence Platform</title>
+  <meta name="description" content="FuturePath AI analyzes your decisions and generates multiple future path projections with pros, cons, risk levels, and AI-powered recommendations." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- ════════ HEADER ════════ -->
+    <header>
+      <div class="logo">
+        <div class="logo-icon">🔮</div>
+        <div class="logo-text">
+          <h1>FuturePath AI</h1>
+          <span>Decision Intelligence Platform</span>
+        </div>
+      </div>
+
+      <p class="hero-title">
+        Visualize Your <span class="gradient-text">Future Paths</span><br />
+        Before You Decide
+      </p>
+
+      <p class="hero-subtitle">
+        Enter any life decision — career, education, relationships — and FuturePath AI
+        will generate 3 possible futures with detailed pros, cons, risk levels, and
+        an intelligent final recommendation.
+      </p>
+
+      <div class="stats-bar">
+        <div class="stat-item">
+          <span class="stat-value">3</span>
+          <span class="stat-label">Future Paths</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">AI-Powered</span>
+          <span class="stat-label">Analysis</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">⚡ Fast</span>
+          <span class="stat-label">Response</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">MongoDB</span>
+          <span class="stat-label">Stored History</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ════════ INPUT SECTION ════════ -->
+    <section class="input-section" aria-label="Decision Input">
+      <label class="input-label" for="decisionInput">What decision are you facing?</label>
+      <p class="input-hint">
+        Be specific and describe your current situation for the most accurate analysis.
+      </p>
+
+      <textarea
+        id="decisionInput"
+        placeholder="Example: Should I quit my stable job to start a tech startup? I have 2 years of savings and a promising idea but no cofounders yet..."
+        maxlength="1000"
+        aria-label="Enter your decision"
+      ></textarea>
+
+      <div class="quick-examples">
+        <span>Try:</span>
+        <button class="example-chip" id="ex1" onclick="fillExample(this)">Switch careers to software</button>
+        <button class="example-chip" id="ex2" onclick="fillExample(this)">Move abroad for a job offer</button>
+        <button class="example-chip" id="ex3" onclick="fillExample(this)">Pursue a Master's degree</button>
+        <button class="example-chip" id="ex4" onclick="fillExample(this)">Start my own business</button>
+      </div>
+
+      <button class="btn-predict" id="predictBtn" onclick="predictFuture()">
+        <span class="btn-icon">🔮</span>
+        <span id="btnText">Predict My Future</span>
+        <div class="spinner" id="btnSpinner"></div>
+      </button>
+    </section>
+
+    <!-- ════════ ERROR STATE ════════ -->
+    <div class="error-state" id="errorState" role="alert">
+      <span class="error-icon">⚠️</span>
+      <div class="error-content">
+        <h4>Something went wrong</h4>
+        <p id="errorMessage">Unable to connect to the backend. Make sure the Spring Boot server is running on port 8080.</p>
+      </div>
+    </div>
+
+    <!-- ════════ LOADING STATE ════════ -->
+    <div class="loading-state" id="loadingState" aria-live="polite">
+      <div class="loading-dots">
+        <div class="loading-dot"></div>
+        <div class="loading-dot"></div>
+        <div class="loading-dot"></div>
+      </div>
+      <p>Analyzing your future…</p>
+      <small>The AI is mapping out 3 possible paths for you</small>
+    </div>
+
+    <!-- ════════ RESULTS SECTION ════════ -->
+    <section class="results-section" id="resultsSection" aria-label="AI Prediction Results">
+
+      <div class="results-header">
+        <h2>Your Future Paths</h2>
+        <span class="badge">AI Generated</span>
+      </div>
+
+      <!-- Path Cards Grid -->
+      <div class="paths-grid" id="pathsGrid">
+        <!-- Cards injected by script.js -->
+      </div>
+
+      <!-- Final Recommendation -->
+      <div class="recommendation-card" id="recommendationCard">
+        <div class="recommendation-label">AI Recommendation</div>
+        <h3 id="recBestPath"></h3>
+        <p id="recReason"></p>
+      </div>
+
+    </section>
+
+    <!-- ════════ HISTORY SECTION ════════ -->
+    <section class="history-section" id="historySection" aria-label="Past Decisions">
+      <h2 class="section-title">Past Decisions</h2>
+      <div class="history-list" id="historyList">
+        <div class="history-empty" id="historyEmpty">
+          No past decisions yet. Make your first prediction above!
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /.container -->
+
+  <!-- ════════ FOOTER ════════ -->
+  <footer>
+    <div class="container">
+      <p>Built with <span>FuturePath AI</span> · Spring Boot + MongoDB + OpenAI</p>
+      <p style="margin-top:6px; font-size:0.75rem;">Think before you decide. Visualize before you commit.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
